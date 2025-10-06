@@ -1,0 +1,51 @@
+<div class="tc-container">
+  <a class="tc-breadcrumb" href="/tickets/events">← Back to events</a>
+  <h1>{{ event.name }}</h1>
+  <div class="tc-meta">{{ event.date }} · {{ event.location }}</div>
+
+  <h2>Choose your tickets</h2>
+  <div class="tc-grid">
+    {% for t in ticket_types %}
+      <article class="tc-card">
+        <div class="tc-card-body">
+          <h3>{{ t.name }}</h3>
+          <div class="tc-meta">{{ t.description }}</div>
+          <div class="tc-price">${{ t.price|number_format(2, '.', ',') }}</div>
+          <div class="tc-qty">
+            <label>Quantity</label>
+            <input type="number" min="0" value="0" data-ticket="{{ t.id }}" />
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+
+  <div class="tc-actions">
+    <a id="tc-continue" class="tc-button" href="/tickets/checkout/{{ event_id }}">Continue to checkout</a>
+  </div>
+</div>
+<style>
+.tc-container { max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+.tc-breadcrumb { color: #0ea5e9; text-decoration: none; }
+.tc-meta { color: #6b7280; margin-bottom: 1rem; }
+.tc-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(260px,1fr)); gap: 1rem; }
+.tc-card { border: 1px solid #e5e7eb; border-radius: 10px; background: #fff; }
+.tc-card-body { padding: 1rem; }
+.tc-card-body h3 { margin: 0 0 .25rem; }
+.tc-price { font-weight: 600; margin: .5rem 0; }
+.tc-qty label { display: block; font-size: .875rem; color: #6b7280; }
+.tc-qty input { width: 100%; padding: .5rem; border: 1px solid #e5e7eb; border-radius: 8px; }
+.tc-actions { margin-top: 1.5rem; }
+.tc-button { display: inline-block; padding: .75rem 1rem; border-radius: 8px; background: #0ea5e9; color: #fff; text-decoration: none; }
+.tc-button:hover { background: #0284c7; }
+</style>
+<script>
+(function(){
+  var btn = document.getElementById('tc-continue');
+  if (!btn) return;
+  btn.addEventListener('click', function(e){
+    // In a real implementation, collect quantities and persist in session/cart.
+    // Here we just proceed.
+  });
+})();
+</script>

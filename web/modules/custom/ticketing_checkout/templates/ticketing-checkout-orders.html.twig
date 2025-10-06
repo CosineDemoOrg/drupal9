@@ -1,0 +1,29 @@
+<div class="tc-container">
+  <h1>My Orders</h1>
+  <table class="tc-table">
+    <thead>
+      <tr><th>Order</th><th>Event</th><th>Date</th><th>Total</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      {% for o in orders %}
+      <tr>
+        <td><a href="/tickets/confirmation/{{ o.order_id }}">{{ o.order_id }}</a></td>
+        <td>{{ o.event }}</td>
+        <td>{{ o.date }}</td>
+        <td>${{ o.total|number_format(2, '.', ',') }}</td>
+        <td>{{ o.status }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <div class="tc-actions">
+    <a class="tc-button" href="/tickets/events">Browse events</a>
+  </div>
+</div>
+<style>
+.tc-container { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+.tc-table { width: 100%; border-collapse: collapse; }
+.tc-table th, .tc-table td { text-align: left; padding: .5rem; border-bottom: 1px solid #e5e7eb; }
+.tc-actions { margin-top: 1rem; }
+.tc-button { display: inline-block; padding: .5rem .75rem; border-radius: 8px; background: #0ea5e9; color: #fff; text-decoration: none; }
+</style>

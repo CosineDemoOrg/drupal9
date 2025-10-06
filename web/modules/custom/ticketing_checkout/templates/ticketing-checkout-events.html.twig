@@ -1,0 +1,28 @@
+<div class="tc-container">
+  <h1>Events</h1>
+  <div class="tc-grid">
+    {% for e in events %}
+      <article class="tc-card">
+        <div class="tc-card-media" style="background-image:url('{{ e.image }}');"></div>
+        <div class="tc-card-body">
+          <h2>{{ e.name }}</h2>
+          <div class="tc-meta">
+            <span>{{ e.date }}</span> · <span>{{ e.location }}</span>
+          </div>
+          <a class="tc-button" href="/tickets/events/{{ e.id }}">Select tickets</a>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</div>
+<style>
+.tc-container { max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+.tc-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(280px,1fr)); gap: 1rem; }
+.tc-card { border: 1px solid #e5e7eb; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+.tc-card-media { height: 160px; background-size: cover; background-position: center; }
+.tc-card-body { padding: 1rem; }
+.tc-card-body h2 { margin: 0 0 .25rem; font-size: 1.25rem; }
+.tc-meta { color: #6b7280; margin-bottom: .75rem; }
+.tc-button { display: inline-block; padding: .5rem .75rem; border-radius: 8px; background: #0ea5e9; color: #fff; text-decoration: none; }
+.tc-button:hover { background: #0284c7; }
+</style>

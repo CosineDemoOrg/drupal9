@@ -1,0 +1,13 @@
+ticketing_checkout.events:
+  title: 'Events'
+  description: 'Browse events'
+  route_name: ticketing_checkout.events
+  menu_name: main
+  weight: 0
+
+ticketing_checkout.orders:
+  title: 'My Orders'
+  description: 'View order history'
+  route_name: ticketing_checkout.orders
+  menu_name: main
+  weight: 10

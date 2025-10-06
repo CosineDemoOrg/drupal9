@@ -1,0 +1,29 @@
+<?php
+
+/**
+ * Implements hook_theme().
+ */
+function ticketing_checkout_theme() {
+  return [
+    'ticketing_checkout_events' => [
+      'template' => 'ticketing-checkout-events',
+      'variables' => ['events' => []],
+    ],
+    'ticketing_checkout_select' => [
+      'template' => 'ticketing-checkout-select',
+      'variables' => ['event_id' => NULL, 'event' => [], 'ticket_types' => []],
+    ],
+    'ticketing_checkout_checkout' => [
+      'template' => 'ticketing-checkout-checkout',
+      'variables' => ['selected' => [], 'subtotal' => 0, 'fees' => 0, 'total' => 0],
+    ],
+    'ticketing_checkout_confirmation' => [
+      'template' => 'ticketing-checkout-confirmation',
+      'variables' => ['order' => []],
+    ],
+    'ticketing_checkout_orders' => [
+      'template' => 'ticketing-checkout-orders',
+      'variables' => ['orders' => []],
+    ],
+  ];
+}

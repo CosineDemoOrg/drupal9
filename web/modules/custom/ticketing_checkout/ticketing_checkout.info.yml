@@ -1,0 +1,5 @@
+name: Ticketing Checkout
+type: module
+description: Provides frontend views for a ticketing system (event list, ticket selection, checkout, confirmation, order history).
+core_version_requirement: ^9 || ^10
+package: Custom

@@ -1,0 +1,27 @@
+<div class="tc-container">
+  <h1>Order Confirmation</h1>
+  <div class="tc-section">
+    <p>Thank you. Your order <strong>{{ order.order_id }}</strong> is <strong>{{ order.status }}</strong>.</p>
+    <p>A confirmation has been sent to <strong>{{ order.email }}</strong>.</p>
+    <h2>Items</h2>
+    <ul class="tc-list">
+      {% for item in order.items %}
+        <li>{{ item.qty }} × {{ item.type }} — ${{ item.unit_price|number_format(2, '.', ',') }}</li>
+      {% endfor %}
+    </ul>
+    <p><strong>Total:</strong> ${{ order.total|number_format(2, '.', ',') }}</p>
+    <div class="tc-actions">
+      <a class="tc-button" href="/tickets/orders">View my orders</a>
+      <a class="tc-button secondary" href="/tickets/events">Buy more tickets</a>
+    </div>
+  </div>
+</div>
+<style>
+.tc-container { max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+.tc-section { border: 1px solid #e5e7eb; border-radius: 10px; background: #fff; padding: 1rem; }
+.tc-list { margin: .5rem 0 1rem; padding-left: 1rem; }
+.tc-actions { display: flex; gap: .5rem; margin-top: 1rem; }
+.tc-button { display: inline-block; padding: .5rem .75rem; border-radius: 8px; background: #0ea5e9; color: #fff; text-decoration: none; }
+.tc-button.secondary { background: #6b7280; }
+.tc-button:hover { opacity: .9; }
+</style>
