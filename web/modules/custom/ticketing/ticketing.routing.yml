@@ -1,0 +1,7 @@
+ticketing.admin_overview:
+  path: '/admin/structure/ticketing'
+  defaults:
+    _controller: '\Drupal\ticketing\Controller\AdminOverviewController::overview'
+    _title: 'Ticketing'
+  requirements:
+    _permission: 'administer ticketing'

@@ -1,0 +1,51 @@
+ticketing.seatmap.*:
+  type: config_entity
+  label: 'Seat map'
+  mapping:
+    id:
+      type: string
+      label: 'ID'
+    label:
+      type: label
+      label: 'Label'
+    status:
+      type: boolean
+      label: 'Status'
+    venue:
+      type: string
+      label: 'Venue'
+    version:
+      type: string
+      label: 'Version'
+    layout_type:
+      type: string
+      label: 'Layout type'
+    layout_data:
+      type: text
+      label: 'Layout data'
+
+ticketing.seatgroup.*:
+  type: config_entity
+  label: 'Seat group'
+  mapping:
+    id:
+      type: string
+      label: 'ID'
+    label:
+      type: label
+      label: 'Label'
+    status:
+      type: boolean
+      label: 'Status'
+    seatmap:
+      type: string
+      label: 'Seat map'
+    code:
+      type: string
+      label: 'Code'
+    is_ga:
+      type: boolean
+      label: 'Is General Admission'
+    ga_capacity:
+      type: integer
+      label: 'GA capacity'

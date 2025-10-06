@@ -1,0 +1,41 @@
+ticketing.admin:
+  title: 'Ticketing'
+  description: 'Manage seat maps, seat groups, shows, seats, and tickets.'
+  route_name: ticketing.admin_overview
+  parent: system.admin_structure
+  weight: 0
+
+ticketing.seatmap.collection:
+  title: 'Seat maps'
+  description: 'Manage seat maps'
+  route_name: entity.seatmap.collection
+  parent: ticketing.admin
+  weight: 1
+
+ticketing.seatgroup.collection:
+  title: 'Seat groups'
+  description: 'Manage seat groups'
+  route_name: entity.seatgroup.collection
+  parent: ticketing.admin
+  weight: 2
+
+ticketing.show.collection:
+  title: 'Shows'
+  description: 'Manage shows'
+  route_name: entity.show.collection
+  parent: ticketing.admin
+  weight: 3
+
+ticketing.seat.collection:
+  title: 'Seats'
+  description: 'Manage seats'
+  route_name: entity.seat.collection
+  parent: ticketing.admin
+  weight: 4
+
+ticketing.ticket.collection:
+  title: 'Tickets'
+  description: 'Manage tickets'
+  route_name: entity.ticket.collection
+  parent: ticketing.admin
+  weight: 5
