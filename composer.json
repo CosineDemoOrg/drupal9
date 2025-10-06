@@ -26,6 +26,9 @@
   "conflict": {
     "drupal/drupal": "*"
   },
+  "replace": {
+    "drupal/hal": "*"
+  },
   "minimum-stability": "stable",
   "prefer-stable": true,
   "config": {
