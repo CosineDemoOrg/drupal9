@@ -1,0 +1,39 @@
+ticketing_checkout.events:
+  path: '/tickets/events'
+  defaults:
+    _controller: '\Drupal\ticketing_checkout\Controller\TicketingController::events'
+    _title: 'Events'
+  requirements:
+    _permission: 'access content'
+
+ticketing_checkout.ticket_select:
+  path: '/tickets/events/{event}'
+  defaults:
+    _controller: '\Drupal\ticketing_checkout\Controller\TicketingController::ticketSelect'
+    _title: 'Select Tickets'
+  requirements:
+    _permission: 'access content'
+
+ticketing_checkout.checkout:
+  path: '/tickets/checkout/{event}'
+  defaults:
+    _controller: '\Drupal\ticketing_checkout\Controller\TicketingController::checkout'
+    _title: 'Checkout'
+  requirements:
+    _permission: 'access content'
+
+ticketing_checkout.confirmation:
+  path: '/tickets/confirmation/{order}'
+  defaults:
+    _controller: '\Drupal\ticketing_checkout\Controller\TicketingController::confirmation'
+    _title: 'Order Confirmation'
+  requirements:
+    _permission: 'access content'
+
+ticketing_checkout.orders:
+  path: '/tickets/orders'
+  defaults:
+    _controller: '\Drupal\ticketing_checkout\Controller\TicketingController::orders'
+    _title: 'My Orders'
+  requirements:
+    _permission: 'access content'

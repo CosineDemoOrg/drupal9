@@ -1,0 +1,66 @@
+<div class="tc-container">
+  <a class="tc-breadcrumb" href="/tickets/events">← Back to events</a>
+  <h1>Checkout</h1>
+
+  <div class="tc-grid-2">
+    <div class="tc-section">
+      <h2>Order Summary</h2>
+      <table class="tc-table">
+        <thead>
+          <tr><th>Ticket</th><th>Qty</th><th>Price</th><th>Total</th></tr>
+        </thead>
+        <tbody>
+          {% for item in selected.items %}
+          <tr>
+            <td>{{ item.type }}</td>
+            <td>{{ item.qty }}</td>
+            <td>${{ item.unit_price|number_format(2, '.', ',') }}</td>
+            <td>${{ (item.qty * item.unit_price)|number_format(2, '.', ',') }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+        <tfoot>
+          <tr><td colspan="3">Subtotal</td><td>${{ subtotal|number_format(2, '.', ',') }}</td></tr>
+          <tr><td colspan="3">Fees (10%)</td><td>${{ fees|number_format(2, '.', ',') }}</td></tr>
+          <tr><td colspan="3"><strong>Total</strong></td><td><strong>${{ total|number_format(2, '.', ',') }}</strong></td></tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="tc-section">
+      <h2>Billing Details</h2>
+      <form class="tc-form">
+        <div class="tc-field">
+          <label>Name</label>
+          <input type="text" placeholder="Full name" />
+        </div>
+        <div class="tc-field">
+          <label>Email</label>
+          <input type="email" placeholder="you@example.com" />
+        </div>
+        <div class="tc-field">
+          <label>Card</label>
+          <input type="text" placeholder="4242 4242 4242 4242" />
+        </div>
+        <div class="tc-actions">
+          <a class="tc-button" href="/tickets/confirmation/INV-{{ random() }}">Pay now</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<style>
+.tc-container { max-width: 960px; margin: 2rem auto; padding: 0 1rem; }
+.tc-breadcrumb { color: #0ea5e9; text-decoration: none; }
+.tc-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.tc-section { border: 1px solid #e5e7eb; border-radius: 10px; background: #fff; padding: 1rem; }
+.tc-table { width: 100%; border-collapse: collapse; }
+.tc-table th, .tc-table td { text-align: left; padding: .5rem; border-bottom: 1px solid #e5e7eb; }
+.tc-form .tc-field { margin-bottom: .75rem; }
+.tc-form label { display: block; font-size: .875rem; color: #6b7280; margin-bottom: .25rem; }
+.tc-form input { width: 100%; padding: .5rem; border: 1px solid #e5e7eb; border-radius: 8px; }
+.tc-actions { margin-top: 1rem; }
+.tc-button { display: inline-block; padding: .75rem 1rem; border-radius: 8px; background: #16a34a; color: #fff; text-decoration: none; }
+.tc-button:hover { background: #15803d; }
+@media (max-width: 800px) { .tc-grid-2 { grid-template-columns: 1fr; } }
+</style>
