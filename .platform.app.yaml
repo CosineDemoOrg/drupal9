@@ -21,6 +21,21 @@ runtime:
         - apcu
         - blackfire
 
+# Environment variables for configuring OpenID Connect via settings.platformsh.php.
+# For security, set secrets (client_id/client_secret) in Platform.sh environment, not here.
+variables:
+    env:
+        "drupalconfig:openid_connect.openid_connect_client:generic:client_id": ""
+        "drupalconfig:openid_connect.openid_connect_client:generic:client_secret": ""
+        "drupalconfig:openid_connect.openid_connect_client:generic:settings:authorization_endpoint": ""
+        "drupalconfig:openid_connect.openid_connect_client:generic:settings:token_endpoint": ""
+        "drupalconfig:openid_connect.openid_connect_client:generic:settings:userinfo_endpoint": ""
+        "drupalconfig:openid_connect.openid_connect_client:generic:settings:end_session_endpoint": ""
+        "drupalconfig:openid_connect.openid_connect_client:generic:settings:scopes": ["openid","email","profile"]
+        "drupalconfig:openid_connect.openid_connect_client:generic:settings:auto_connect": true
+        "drupalconfig:openid_connect.openid_connect_client:generic:settings:use_nonce": true
+        "drupalconfig:openid_connect.openid_connect_client:generic:settings:verify_peer": true
+
 # The relationships of the application with services or other applications.
 #
 # The left-hand side is the name of the relationship as it will be exposed

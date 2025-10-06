@@ -9,6 +9,10 @@
 if [ -n "$(drush status bootstrap)" ]; then
   drush -y cache-rebuild
   drush -y updatedb
+
+  # Ensure OpenID Connect module is enabled before importing its configuration.
+  drush -y en openid_connect || true
+
   if [ -n "$(ls $(drush php:eval "echo realpath(Drupal\Core\Site\Settings::get('config_sync_directory'));")/*.yml 2>/dev/null)" ]; then
     drush -y config-import
   else

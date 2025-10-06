@@ -21,7 +21,8 @@
     "drupal/core-recommended": "^9.5",
     "drupal/redis": "^1.6",
     "drush/drush": "^11.5",
-    "platformsh/config-reader": "^2.4"
+    "platformsh/config-reader": "^2.4",
+    "drupal/openid_connect": "^2.0@alpha"
   },
   "conflict": {
     "drupal/drupal": "*"

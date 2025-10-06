@@ -1,0 +1,14 @@
+always_login_link: true
+default_provider: generic
+login_display: 0
+user_login_path: '/user/login'
+redirect_on_register: false
+override_registration_path: ''
+override_user_login_path: ''
+post_login_redirect: ''
+end_session_redirect: ''
+userinfo_mappings:
+  sub: uid
+  email: mail
+  name: name
+  preferred_username: name

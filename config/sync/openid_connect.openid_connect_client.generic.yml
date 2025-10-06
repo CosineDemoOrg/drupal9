@@ -1,0 +1,22 @@
+id: generic
+label: 'Generic OpenID Connect'
+status: true
+plugin: 'openid_connect_generic'
+client_id: ''
+client_secret: ''
+settings:
+  authorization_endpoint: ''
+  token_endpoint: ''
+  userinfo_endpoint: ''
+  end_session_endpoint: ''
+  scopes:
+    - openid
+    - email
+    - profile
+  auto_connect: true
+  use_nonce: true
+  verify_peer: true
+  extra:
+    # Additional provider-specific parameters can be set via config overrides.
+    # See settings.platformsh.php mapping for drupalconfig variables.
+redirect_uri: '/openid-connect/generic/callback'
