@@ -1,0 +1,4 @@
+administer ticketing:
+  title: 'Administer Ticketing entities and configuration'
+  description: 'Create, edit, and delete ticketing entities (SeatMap, SeatGroup, Show, Seat, Ticket)'
+  restrict: true
